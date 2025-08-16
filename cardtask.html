@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Card Task</title>
+  <!-- Font Awesome üçün (ürək iconu işləsin deyə) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <div class="card">
+    <div class="image">
+      <div class="heart"><i class="fa-regular fa-heart"></i></div>
+      <img src="https://picsum.photos/200/300" alt="" />
+    </div>
+    <div class="cardContent">
+      <h2 class="cardTitle">Card Title</h2>
+      <p class="cardText">Lorem, ipsum dolor.</p>
+      <span class="cardPrice">150Azn</span>
+      <button class="shopBtn">Buy Now</button>
+    </div>
+  </div>
+
+  <script>
+    // 1) Traversing ilə
+    const heart = document.querySelector(".heart");
+    const card = heart.parentElement.parentElement;
+
+    const product1 = {
+      title: card.querySelector(".cardTitle").textContent,
+      text: card.querySelector(".cardText").textContent,
+      price: card.querySelector(".cardPrice").textContent,
+      img: card.querySelector("img").src,
+    };
+
+    console.log("Traversing ilə:", product1);
+
+    // 2) closest() ilə
+    const product2 = {
+      title: heart.closest(".card").querySelector(".cardTitle").textContent,
+      text: heart.closest(".card").querySelector(".cardText").textContent,
+      price: heart.closest(".card").querySelector(".cardPrice").textContent,
+      img: heart.closest(".card").querySelector("img").src,
+    };
+
+    console.log("closest() ilə:", product2);
+  </script>
+</body>
+</html>
